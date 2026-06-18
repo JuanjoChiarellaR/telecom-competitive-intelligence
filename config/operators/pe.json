@@ -1,0 +1,64 @@
+{
+  "operators": [
+    {
+      "id": "movistar",
+      "name": "Movistar",
+      "country": "PE",
+      "currency": "PEN",
+      "url": "https://www.movistar.com.pe/movil/postpago/planes-postpago",
+      "pre_extraction": "remove_overlay",
+      "overlay_selector": ".atm-c2c, .atm-c2c-lb-overlay, [id*='onexit']",
+      "plan_carousel_selector": ".swiper-slide",
+      "segments": [
+        {
+          "id": "online",
+          "tab_label": "Online",
+          "customer_segment": "Linea nueva",
+          "is_online_exclusive": true
+        },
+        {
+          "id": "portabilidad",
+          "tab_label": "Portabilidad",
+          "customer_segment": "Portabilidad",
+          "is_online_exclusive": false
+        },
+        {
+          "id": "renovacion",
+          "tab_label": "Renovacion",
+          "customer_segment": "Renovacion",
+          "is_online_exclusive": false
+        },
+        {
+          "id": "plan_adicional",
+          "tab_label": "Plan Adicional",
+          "customer_segment": "Todos",
+          "is_online_exclusive": false
+        }
+      ]
+    },
+    {
+      "id": "claro",
+      "name": "Claro",
+      "country": "PE",
+      "currency": "PEN",
+      "url": "https://www.claro.com.pe/personas/movil/postpago/",
+      "pre_extraction": "dismiss_subscription_popup",
+      "popup_button_text": "Aún no",
+      "plan_carousel_selector": ".slick-slide:not(.slick-cloned)",
+      "segments": [
+        {
+          "id": "max_ilimitado",
+          "tab_label": "Max Ilimitado",
+          "customer_segment": "Todos",
+          "is_online_exclusive": false
+        },
+        {
+          "id": "max",
+          "tab_label": "Max",
+          "customer_segment": "Todos",
+          "is_online_exclusive": true
+        }
+      ]
+    }
+  ]
+}
