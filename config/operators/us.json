@@ -7,8 +7,10 @@
       "currency": "USD",
       "url": "https://www.att.com/plans/unlimited-data-plans/",
       "pre_extraction": "dismiss_cookie_banner",
-      "overlay_selector": "UNVERIFIED — inspect live DOM on first run; expect a OneTrust-style cookie/privacy consent banner on first load",
-      "plan_carousel_selector": "UNVERIFIED — inspect live DOM on first run. AT&T returns HTTP 403 to non-browser fetches, so this page could not be inspected ahead of time; a real browser session should render normally",
+      "overlay_selector": "#acceptAccept (cookie banner 'Continue without changes' button); did not actually block interaction in the verified run, but dismiss if present",
+      "plan_carousel_selector": ".slick-slide:not(.slick-cloned) containing .plan-card-heading (plan name) and .plan-card-price (price block); 4 plan tiers (Elite/Premium/Extra/Value 2.0) load directly in the DOM, no click needed",
+      "brand_color": "#00A8E0",
+      "logo_path": "assets/logos/att.svg",
       "segments": [
         {
           "id": "all",
@@ -25,8 +27,10 @@
       "currency": "USD",
       "url": "https://www.verizon.com/plans/unlimited/",
       "pre_extraction": "dismiss_cookie_banner",
-      "overlay_selector": "UNVERIFIED — inspect live DOM on first run; expect a cookie/privacy consent banner on first load",
-      "plan_carousel_selector": "UNVERIFIED — inspect live DOM on first run; add-on bundles render as a carousel of ~10 cards, but the base Simplicity plan is a single card, not a tabbed set",
+      "overlay_selector": "None encountered in verified run — no cookie banner blocked interaction",
+      "plan_carousel_selector": "Base plan: price block under h1 'Simplicity Plan' (single card, no carousel). Add-on bundles: group[aria-label^='Carousel'] > [aria-label^='Slide N of 10'] > article.service, each with h3 title and price paragraph ($promo/mo struck-through $regular/mo)",
+      "brand_color": "#EE0000",
+      "logo_path": "assets/logos/verizon.svg",
       "segments": [
         {
           "id": "all",
@@ -43,8 +47,10 @@
       "currency": "USD",
       "url": "https://www.t-mobile.com/cell-phone-plans",
       "pre_extraction": "dismiss_cookie_banner",
-      "overlay_selector": "UNVERIFIED — inspect live DOM on first run; expect a cookie/privacy consent banner on first load",
-      "plan_carousel_selector": "UNVERIFIED — inspect live DOM on first run; plans are selected via a line-count dropdown (1-8 lines) rather than a swiper/slick carousel — extraction logic will need to read whichever line count is selected by default (1 line)",
+      "overlay_selector": "#onetrust-consent-sdk (OneTrust banner) — intercepts pointer events even when not visibly blocking; remove via JS or click #onetrust-accept-btn-handler before interacting with line-count controls",
+      "plan_carousel_selector": "li > h3 (plan name: Experience Beyond/Experience More/Essentials) with sibling 'original price'/'sale price' generic divs ($X/month each) and a benefits <ul>. A 1-8 line radiogroup (#tiles-lines-N) controls displayed per-line price; default view is a 3-line '3rd line free' promo, must select #tiles-lines-1 for 1-line pricing. A separate lower 'Compare' widget (#tmoplan combobox + line spinbutton) duplicates the same 3 plans but its 55+/Military/First Responder segment tabs did not reliably persist in the DOM across interactions in this run — segment-specific pricing (e.g. Essentials Choice 55) was not captured and needs a fresh run to verify",
+      "brand_color": "#E20074",
+      "logo_path": "assets/logos/tmobile.svg",
       "segments": [
         {
           "id": "standard",
@@ -56,6 +62,46 @@
           "id": "55_plus",
           "tab_label": "55 and older",
           "customer_segment": "55+",
+          "is_online_exclusive": false
+        }
+      ]
+    },
+    {
+      "id": "spectrum",
+      "name": "Spectrum Mobile",
+      "country": "US",
+      "currency": "USD",
+      "url": "https://www.spectrum.com/mobile/plans",
+      "pre_extraction": "none — no cookie/popup overlay encountered on this page",
+      "overlay_selector": "none",
+      "plan_carousel_selector": "Plain HTML, no carousel/card component — 3 plan tiers (Unlimited Plus/Unlimited/By the Gig) render as flat text blocks read directly via document.body.innerText: each block has a heading, a '$X /mo per additional line' price (this is an MVNO bundled with Spectrum Internet — pricing is per-additional-line, not a standalone base price), and a bullet feature list. No tabs for new-line/portability/renewal.",
+      "brand_color": "#0451A5",
+      "logo_path": "assets/logos/spectrum.svg",
+      "segments": [
+        {
+          "id": "all",
+          "tab_label": "All plans",
+          "customer_segment": "All",
+          "is_online_exclusive": false
+        }
+      ]
+    },
+    {
+      "id": "xfinity",
+      "name": "Xfinity Mobile",
+      "country": "US",
+      "currency": "USD",
+      "url": "https://www.xfinity.com/learn/mobile/plan",
+      "pre_extraction": "none — no cookie/popup overlay encountered on this page",
+      "overlay_selector": "none",
+      "plan_carousel_selector": "Plain HTML, no carousel/card component — 2 plan tiers (Mobile Select/Mobile Plus) render as flat text blocks read via document.body.innerText: each has a heading with regular price ('Mobile Select - $30'), a first-year promo price ('$0/mo for 1 year' / '$15/mo for 1 year' — both require an active Xfinity Internet subscription), and a bullet feature list. No tabs for new-line/portability/renewal.",
+      "brand_color": "#6E2EB0",
+      "logo_path": "assets/logos/xfinity.svg",
+      "segments": [
+        {
+          "id": "all",
+          "tab_label": "All plans",
+          "customer_segment": "All",
           "is_online_exclusive": false
         }
       ]

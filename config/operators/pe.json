@@ -9,6 +9,8 @@
       "pre_extraction": "remove_overlay",
       "overlay_selector": ".atm-c2c, .atm-c2c-lb-overlay, [id*='onexit']",
       "plan_carousel_selector": ".swiper-slide",
+      "brand_color": "#00AEEF",
+      "logo_path": "assets/logos/movistar.svg",
       "segments": [
         {
           "id": "online",
@@ -45,6 +47,8 @@
       "pre_extraction": "dismiss_subscription_popup",
       "popup_button_text": "Aún no",
       "plan_carousel_selector": ".slick-slide:not(.slick-cloned)",
+      "brand_color": "#E2231A",
+      "logo_path": "assets/logos/claro.svg",
       "segments": [
         {
           "id": "max_ilimitado",
@@ -57,6 +61,52 @@
           "tab_label": "Max",
           "customer_segment": "Todos",
           "is_online_exclusive": true
+        }
+      ]
+    },
+    {
+      "id": "entel",
+      "name": "Entel",
+      "country": "PE",
+      "currency": "PEN",
+      "url": "https://www.entel.pe/planes/postpago",
+      "pre_extraction": "none — no cookie/popup overlay encountered on this page",
+      "overlay_selector": "none",
+      "plan_carousel_selector": "andino-card-planes-moviles-ecommerce#card-planes — data is NOT in the rendered DOM/shadow-root, it's a JSON array in the element's eds-card attribute (JSON.parse it directly). Each entry has type (plan label incl. nominal price), title (GB or 'Todo ilimitado'), price (numeric, already the promo price when one exists), priceLater (text like 'Por 6 meses, luego S/ 79.90/mes' giving the regular price after promo), label.text/secondText (discount badge, e.g. '50% dto.'/'Portabilidad'), chupalla.text ('recomendado' marks the featured card), tagSavings.text (conditional portability-only bonus GB, e.g. '30 GB más' x6 meses — applies only to portability, not reflected in bonus_gb for the generic 'Todos' segment), details[] (feature lines; 'Apps ilimitadas' vs plain 'Apps' distinguishes social_apps_unlimited; a 'Roaming: N GB en 50 países' line gives intl_data_gb+intl_coverage, or 'Roaming: WhatsApp ilimitado en 50 países' sets whatsapp_viajero_ilimitado=TRUE instead). Plan ids ending in 'SD' are Solo Digital (online-exclusive). Page has 'Quiero ser cliente'/'Soy cliente Entel' tabs but clicking did not change the eds-card data in this run — treated as a single undifferentiated segment.",
+      "brand_color": "#1A2BE0",
+      "logo_path": "assets/logos/entel.png",
+      "segments": [
+        {
+          "id": "all",
+          "tab_label": "Quiero ser cliente",
+          "customer_segment": "Todos",
+          "is_online_exclusive": false
+        }
+      ]
+    },
+    {
+      "id": "bitel",
+      "name": "Bitel",
+      "country": "PE",
+      "currency": "PEN",
+      "url": "https://bitel.com.pe/planes/control/ilimitado",
+      "pre_extraction": "none — no cookie/popup overlay encountered on this page",
+      "overlay_selector": "none",
+      "plan_carousel_selector": "Plain HTML (no carousel/web-component), 9 plan cards each identified by an <a> with text 'Lo quiero'; walk up ~5 parent levels from that anchor to reach the card container with title (e.g. 'Ilimitado 105.90 - 50% dscto'), an optional 'Portabilidad' badge sibling, price block ('Paga ahora' + promo price + either 'Mensual' or 'x N meses, luego S/X.XX'), and a feature list (GB alta velocidad, TV360 subscription, Spotify/TikTok bonus GB with duration, app icons). Each card renders twice in the DOM (compact + 'Ver más' expanded modal with the same data) — dedupe by title. 6 of 9 cards are Portabilidad-only with a %dscto badge and a promo->regular price step-up after N months; the other 3 ('Ilimitado 49.90 5G', 'Ilimitado 49.90', 'Ilimitado 39.90') are flat-priced with no badge — treated as customer_segment 'Linea nueva' vs the discounted ones as 'Portabilidad'.",
+      "brand_color": "#FFF200",
+      "logo_path": "assets/logos/bitel.png",
+      "segments": [
+        {
+          "id": "portabilidad",
+          "tab_label": "Planes con badge Portabilidad",
+          "customer_segment": "Portabilidad",
+          "is_online_exclusive": false
+        },
+        {
+          "id": "linea_nueva",
+          "tab_label": "Planes sin badge de descuento",
+          "customer_segment": "Linea nueva",
+          "is_online_exclusive": false
         }
       ]
     }
