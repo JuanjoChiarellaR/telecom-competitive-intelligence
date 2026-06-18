@@ -1,0 +1,64 @@
+{
+  "operators": [
+    {
+      "id": "att",
+      "name": "AT&T",
+      "country": "US",
+      "currency": "USD",
+      "url": "https://www.att.com/plans/unlimited-data-plans/",
+      "pre_extraction": "dismiss_cookie_banner",
+      "overlay_selector": "UNVERIFIED — inspect live DOM on first run; expect a OneTrust-style cookie/privacy consent banner on first load",
+      "plan_carousel_selector": "UNVERIFIED — inspect live DOM on first run. AT&T returns HTTP 403 to non-browser fetches, so this page could not be inspected ahead of time; a real browser session should render normally",
+      "segments": [
+        {
+          "id": "all",
+          "tab_label": "All plans",
+          "customer_segment": "All",
+          "is_online_exclusive": false
+        }
+      ]
+    },
+    {
+      "id": "verizon",
+      "name": "Verizon",
+      "country": "US",
+      "currency": "USD",
+      "url": "https://www.verizon.com/plans/unlimited/",
+      "pre_extraction": "dismiss_cookie_banner",
+      "overlay_selector": "UNVERIFIED — inspect live DOM on first run; expect a cookie/privacy consent banner on first load",
+      "plan_carousel_selector": "UNVERIFIED — inspect live DOM on first run; add-on bundles render as a carousel of ~10 cards, but the base Simplicity plan is a single card, not a tabbed set",
+      "segments": [
+        {
+          "id": "all",
+          "tab_label": "All plans",
+          "customer_segment": "All",
+          "is_online_exclusive": false
+        }
+      ]
+    },
+    {
+      "id": "tmobile",
+      "name": "T-Mobile",
+      "country": "US",
+      "currency": "USD",
+      "url": "https://www.t-mobile.com/cell-phone-plans",
+      "pre_extraction": "dismiss_cookie_banner",
+      "overlay_selector": "UNVERIFIED — inspect live DOM on first run; expect a cookie/privacy consent banner on first load",
+      "plan_carousel_selector": "UNVERIFIED — inspect live DOM on first run; plans are selected via a line-count dropdown (1-8 lines) rather than a swiper/slick carousel — extraction logic will need to read whichever line count is selected by default (1 line)",
+      "segments": [
+        {
+          "id": "standard",
+          "tab_label": "All plans",
+          "customer_segment": "All",
+          "is_online_exclusive": false
+        },
+        {
+          "id": "55_plus",
+          "tab_label": "55 and older",
+          "customer_segment": "55+",
+          "is_online_exclusive": false
+        }
+      ]
+    }
+  ]
+}

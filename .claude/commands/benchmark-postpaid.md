@@ -170,6 +170,14 @@ page_h1, global_promo_message, source_url
   All tab content is simultaneously present in the DOM (Swiper carousel). Filter `.swiper-slide` elements by the segment's tab context. Tabs: Online, Portabilidad, Renovacion, Plan Adicional.
 - **Claro**: Dismiss the subscription popup by clicking the button with text "Aún no". All slides are in the DOM via a Slick carousel. Use `.slick-slide:not(.slick-cloned)` to avoid duplicates. Tabs: Max Ilimitado (tabIndex 0), Max (tabIndex 1).
 
+### United States (us)
+
+> **DOM selectors in `config/operators/us.json` are unverified placeholders.** They were drafted from public plan names/pricing found via web search, not from live browser inspection — unlike the Peru config, no interactive browser session was available when this country was added. On the first real run, use `browser_evaluate` to confirm the actual selectors and overwrite the `UNVERIFIED` placeholders in `us.json` with the real ones.
+
+- **AT&T** (`https://www.att.com/plans/unlimited-data-plans/`): Direct automated fetches return HTTP 403 (bot protection) — a real browser session should load normally. Plans are tiers, not acquisition-channel tabs: **Value 2.0** ($50/mo, 1 line, 5GB premium data), **Extra 2.0** ($70/mo, 75GB premium data, 50GB hotspot), **Premium 2.0** ($90/mo, unlimited premium data, 100GB hotspot), **Elite 2.0**. Expect a cookie/privacy-consent banner on first load (likely OneTrust) — dismiss it before extracting cards.
+- **Verizon** (`https://www.verizon.com/plans/unlimited/`): Structured differently from Peru's operators — there's a single base **Simplicity** plan (from $30/mo for 1 line, after AutoPay + Switcher discount) rather than several tiered plan cards, plus a separate carousel of ~10 add-on bundles ($20-$30/mo: streaming, family, sports, travel). Treat the base plan and each bundle as separate rows; `plan_category` should distinguish "Base plan" from "Add-on bundle".
+- **T-Mobile** (`https://www.t-mobile.com/cell-phone-plans`): No tabs — plans are filtered by a line-count dropdown (1-8 lines); extract pricing for 1 line by default. Tiers: **Experience Beyond** ($105/mo, premium data, Netflix+Hulu+Apple TV, 5-yr price guarantee), **Experience More** ($90/mo, Netflix, 60GB hotspot), **Essentials** ($65/mo, 50GB then throttled), **Essentials Saver** ($55/mo), **Essentials Choice 55** ($50/mo, 55+ only — maps to the `55_plus` segment). Military/first-responder discounts exist but aren't modeled as a separate segment yet.
+
 ---
 
 ## Adding a new country (e.g. United States — `us`)
