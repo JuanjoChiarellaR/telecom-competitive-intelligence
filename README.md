@@ -53,10 +53,10 @@ flowchart TD
 
 **Live demo:** [juanjochiarellar.github.io/telecom-competitive-intelligence](https://juanjochiarellar.github.io/telecom-competitive-intelligence/)
 
-**Overview** — per-operator summary (plan count, price range, featured plan, current promo message) plus plan-count and average-price comparisons across operators. Switching the country selector re-renders the entire view against a different market's data, with zero code changes — the same dashboard is currently serving Peru (4 operators) and the US (5 operators).
+**Overview** — per-operator summary (plan count, price range, featured plan, current promo message) plus plan-count and average-price comparisons across operators. Switching the country selector re-renders the entire view against a different market's data, with zero code changes — the same dashboard is currently serving the US (5 operators) and Peru (4 operators).
 
-![Overview tab — Peru](docs/screenshots/overview.png)
 ![Overview tab — United States](docs/screenshots/overview-us.png)
+![Overview tab — Peru](docs/screenshots/overview.png)
 
 **Plans** — a price-vs-data view of every plan in the latest run, plus a benefits-coverage comparison (streaming, unlimited social apps, data bonuses, international data) showing value proposition beyond price alone. Filterable by operator and category with a sortable full data table.
 
